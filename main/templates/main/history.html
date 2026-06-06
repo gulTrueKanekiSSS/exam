@@ -1,0 +1,35 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<h1>История заявок</h1>
+<p><a class="button-link" href="{% url 'create_booking' %}">Создать заявку</a></p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Помещение</th>
+                <th>Дата</th>
+                <th>Время</th>
+                <th>Оплата</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in requests %}
+                <tr>
+                    <td>{{ item.room.name }}</td>
+                    <td>{{ item.conference_date|date:"d.m.Y" }}</td>
+                    <td>{{ item.start_time|time:"H:i" }}</td>
+                    <td>{{ item.get_payment_method_display }}</td>
+                    <td>{{ item.get_status_display }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">У вас пока нет заявок.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

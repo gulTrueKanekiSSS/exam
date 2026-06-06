@@ -1,0 +1,49 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<h1>Панель администратора</h1>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Пользователь</th>
+                <th>Помещение</th>
+                <th>Дата</th>
+                <th>Время</th>
+                <th>Оплата</th>
+                <th>Статус</th>
+                <th>Изменение</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in requests %}
+                <tr>
+                    <td>{{ item.user.username }}</td>
+                    <td>{{ item.room.name }}</td>
+                    <td>{{ item.conference_date|date:"d.m.Y" }}</td>
+                    <td>{{ item.start_time|time:"H:i" }}</td>
+                    <td>{{ item.get_payment_method_display }}</td>
+                    <td>{{ item.get_status_display }}</td>
+                    <td>
+                        <form method="post" class="inline-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="booking_id" value="{{ item.id }}">
+                            <select name="status">
+                                {% for value, label in status_choices %}
+                                    <option value="{{ value }}" {% if item.status == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit">Сохранить</button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7">Заявок пока нет.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

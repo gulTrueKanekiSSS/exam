@@ -1,0 +1,39 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Бронирование помещений для конференций</h1>
+    <p>Выберите помещение при создании заявки, укажите дату, время начала и способ оплаты.</p>
+</section>
+
+<section>
+    <h2>Помещения</h2>
+    <div class="grid">
+        {% for room in rooms %}
+            <article class="card">
+                <h3>{{ room.name }}</h3>
+                <p><strong>Вместимость:</strong> {{ room.capacity }} мест</p>
+                {% if room.description %}
+                    <p>{{ room.description }}</p>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p>Помещения пока не добавлены.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <h2>Отзывы</h2>
+    <div class="list">
+        {% for review in reviews %}
+            <article class="card">
+                <p>{{ review.text }}</p>
+                <small>{{ review.user.username }}, {{ review.created_at|date:"d.m.Y H:i" }}</small>
+            </article>
+        {% empty %}
+            <p>Отзывов пока нет.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
